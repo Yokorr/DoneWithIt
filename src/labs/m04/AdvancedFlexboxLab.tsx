@@ -1,5 +1,6 @@
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { sampleProduct } from '../../provided/product';
+
 const categories = ['Chairs', 'Lighting', 'Books', 'Kitchen', 'Clothing', 'Games'];
 
 export default function AdvancedFlexboxLab() {
@@ -27,6 +28,7 @@ export default function AdvancedFlexboxLab() {
     </ScrollView>
   );
 }
+
 const styles = StyleSheet.create({
   container: { padding: 16, gap: 16 },
   stage: { backgroundColor: '#efe8dc', padding: 8 },
@@ -36,9 +38,9 @@ const styles = StyleSheet.create({
   growthRow: { flexDirection: 'row', gap: 8 },
   growthItem: { backgroundColor: '#f4bd63', minHeight: 48 },
   lineItem: { width: '40%', height: 40, backgroundColor: '#9ac6cf' },
-  wrap: { /* TODO M04.3: case rules */ },
-  copy: { /* TODO M04.3: case rules */ },
-  first: { /* TODO M04.3: case rules */ },
-  second: { /* TODO M04.3: case rules */ },
-  lines: { height: 280, /* TODO M04.3: case rules */ },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  copy: { flexBasis: 0, flexGrow: 1, flexShrink: 1 },
+  first: { flexBasis: 160, flexGrow: 1, flexShrink: 1 },
+  second: { flexBasis: 160, flexGrow: 2, flexShrink: 1 },
+  lines: { height: 280, flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignContent: 'space-between' },
 });
