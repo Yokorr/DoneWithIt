@@ -1,9 +1,24 @@
-import { Text, type TextProps } from 'react-native';
-import type { TypographyVariant } from '../theme/typography';
+import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
+import { theme } from '../theme/theme';
+import { typography, type TypographyVariant } from '../theme/typography';
 
 export type AppTextProps = TextProps & { variant?: TypographyVariant };
+
 export default function AppText({ variant = 'body', children, style, ...props }: AppTextProps) {
-  // TODO M05.2.2: base font + variant + consumer style, in that order. Forward native props.
-  void variant;
-  return <Text {...props} style={style}>{children}</Text>;
+  return (
+    <Text {...props} style={[styles.base, typography[variant], style]}>
+      {children}
+    </Text>
+  );
 }
+
+const styles = StyleSheet.create({
+  base: {
+    color: theme.colors.text,
+    fontFamily: Platform.select({
+      ios: 'System',
+      android: 'sans-serif',
+      default: 'sans-serif',
+    }),
+  },
+});
