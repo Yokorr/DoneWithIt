@@ -53,6 +53,7 @@ const styles = StyleSheet.create({
   },
   image: {
     width: '100%',
+    height: undefined,
     aspectRatio: 4 / 3,
     backgroundColor: '#efe8dc',
   },
